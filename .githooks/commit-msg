@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuse un message qui ne suit pas Conventional Commits.
+premiere_ligne=$(head -n 1 "$1")
+case "$premiere_ligne" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+motif='^(feat|fix|docs|test|refactor|style|chore|ci)(\([a-z0-9_-]+\))?!?: .+'
+if ! printf '%s\n' "$premiere_ligne" | grep -Eq "$motif"; then
+  echo "Message refusé : « $premiere_ligne »"
+  echo "Format attendu : type(portée): description, par exemple feat(notes): moyenne pondérée"
+  exit 1
+fi
