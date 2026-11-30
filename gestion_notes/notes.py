@@ -17,6 +17,8 @@ def mention(m):
         return "Assez bien"
     if m < 16:
         return "Bien"
+    if m >= 18:
+        return "Excellent"
     return "Très bien"
 
 
