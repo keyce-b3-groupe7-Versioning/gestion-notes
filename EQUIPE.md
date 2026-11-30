@@ -8,3 +8,4 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 | Touotchi Kuete Merveille Bernice | merveille69-star | IABD | Site GitHub Pages, Admis/Ajourné |
 | Namekong Leonora | Leonora-maker316 | IABD | Ex aequo (git bisect), release automatique, 1er incident |
 | TIENTCHEU TOUFFA Manuella | hope152 | IABD | Intégration continue, moyenne pondérée |
+| NDOH MBONG Agnes Bellinda | bellindandoh | IABD | Export JSON, wiki du projet |
