@@ -4,4 +4,4 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
-| | | | |
+| Baana Mengue Dominique | dominiquebaana-dot | IABD | Cheffe de groupe, release 1.0.0 |
