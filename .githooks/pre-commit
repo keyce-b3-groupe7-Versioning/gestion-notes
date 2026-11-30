@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuse les fichiers .env, les clés privées et les fichiers de plus de 5 Mo.
+limite=5242880
+erreur=0
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$(basename "$f")" in
+    .env|.env.*) echo "Refusé : $f est un fichier .env"; erreur=1 ;;
+  esac
+  if git show ":$f" | grep -q "PRIVATE KEY-----"; then
+    echo "Refusé : $f contient une clé privée"; erreur=1
+  fi
+  taille=$(git cat-file -s ":$f")
+  if [ "$taille" -gt "$limite" ]; then
+    echo "Refusé : $f fait plus de 5 Mo"; erreur=1
+  fi
+done
+exit $erreur
