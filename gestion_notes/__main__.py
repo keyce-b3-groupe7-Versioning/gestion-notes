@@ -13,9 +13,24 @@ def main(argv=None):
     parser.add_argument("--export", metavar="FICHIER", help="exporter le classement en CSV")
     args = parser.parse_args(argv)
 
-    lignes = classer(lire_csv(args.fichier))
+    etudiants = lire_csv(args.fichier)
+
+    etudiants_sans_notes = [
+        nom for nom, notes in etudiants.items() if not notes
+    ]
+
+    for nom in etudiants_sans_notes:
+        print(f"Attention : {nom} n'a aucune note et sera ignoré du classement.")
+
+    etudiants_avec_notes = {
+        nom: notes for nom, notes in etudiants.items() if notes
+    }
+
+    lignes = classer(etudiants_avec_notes)
+
     for rang, nom, moy in lignes:
         print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+
     if args.export:
         exporter_csv(lignes, args.export)
         print(f"Classement exporté dans {args.export}")
