@@ -6,3 +6,4 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 |---|---|---|---|
 | Baana Mengue Dominique | dominiquebaana-dot | IABD | Cheffe de groupe, release 1.0.0 |
 | Touotchi Kuete Merveille Bernice | merveille69-star | IABD | Site GitHub Pages, Admis/Ajourné |
+| Namekong Leonora | Leonora-maker316 | IABD | Ex aequo (git bisect), release automatique, 1er incident |
