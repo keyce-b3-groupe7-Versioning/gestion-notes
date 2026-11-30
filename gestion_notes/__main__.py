@@ -1,5 +1,6 @@
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 import argparse
+import sys
 
 from .classement import classer
 from .export import exporter_csv, exporter_json
@@ -20,7 +21,11 @@ def main(argv=None):
     parser.add_argument("--json", metavar="FICHIER", help="exporter le classement en JSON")
     args = parser.parse_args(argv)
 
-    etudiants = lire_csv(args.fichier)
+    try:
+        etudiants = lire_csv(args.fichier)
+    except FileNotFoundError:
+        print(f"Erreur : fichier introuvable : {args.fichier}", file=sys.stderr)
+        sys.exit(1)
 
     etudiants_sans_notes = [
         nom for nom, notes in etudiants.items() if not notes

@@ -1,3 +1,5 @@
+import pytest
+
 from gestion_notes.__main__ import main
 
 
@@ -27,3 +29,11 @@ def test_tri_par_nom(capsys):
     main(["donnees/exemple.csv", "--tri", "nom"])
     sortie = capsys.readouterr().out
     assert sortie.index("Abena") < sortie.index("Bella") < sortie.index("Carine")
+
+
+def test_fichier_introuvable(tmp_path, capsys):
+    chemin = tmp_path / "inexistant.csv"
+    with pytest.raises(SystemExit) as exc:
+        main([str(chemin)])
+    assert exc.value.code == 1
+    assert "introuvable" in capsys.readouterr().err
