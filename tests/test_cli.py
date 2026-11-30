@@ -1,0 +1,29 @@
+from gestion_notes.__main__ import main
+
+
+def test_avertissement_etudiant_sans_note(tmp_path, capsys):
+    fichier = tmp_path / "notes.csv"
+    fichier.write_text("Abena;12;14\nGaston;\n", encoding="utf-8")
+
+    main([str(fichier)])
+
+    sortie = capsys.readouterr().out
+
+    assert "Gaston" in sortie
+    assert "aucune note" in sortie.lower()
+    assert "Abena" in sortie
+
+
+def test_affiche_admis_et_ajourne(capsys):
+    main(["donnees/exemple.csv"])
+    lignes = capsys.readouterr().out.strip().splitlines()
+    daouda = [ligne for ligne in lignes if "Daouda" in ligne]
+    carine = [ligne for ligne in lignes if "Carine" in ligne]
+    assert len(daouda) == 1 and daouda[0].count("Ajourné") == 2
+    assert len(carine) == 1 and carine[0].endswith("Admis")
+
+
+def test_tri_par_nom(capsys):
+    main(["donnees/exemple.csv", "--tri", "nom"])
+    sortie = capsys.readouterr().out
+    assert sortie.index("Abena") < sortie.index("Bella") < sortie.index("Carine")
