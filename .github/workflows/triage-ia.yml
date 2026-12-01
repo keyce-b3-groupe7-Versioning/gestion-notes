@@ -11,6 +11,7 @@ permissions:
 jobs:
   triage-ia:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,7 +36,7 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          EXISTING_ISSUES=$(gh issue list -R "$REPO" --state all --limit 30 --json number,title,state,labels)
+          export EXISTING_ISSUES=$(gh issue list -R "$REPO" --state all --limit 30 --json number,title,state,labels)
 
           python - <<'PY' > /tmp/prompt_triage.txt
           import os
