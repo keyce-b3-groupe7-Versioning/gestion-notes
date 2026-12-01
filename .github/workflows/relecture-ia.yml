@@ -29,7 +29,7 @@ jobs:
               sleep 1
             done
           fi
-          ollama pull qwen2.5:0.5b
+          ollama pull qwen2.5:3b
 
       - name: Demander une relecture au modèle
         env:
@@ -48,7 +48,7 @@ jobs:
               "tests manquants, lisibilité. Si tout va bien, dis-le.\n\n"
           )
           donnees = json.dumps({
-              "model": "qwen2.5:0.5b",
+              "model": "qwen2.5:3b",
               "prompt": consigne + diff,
               "stream": False,
           }).encode()
@@ -59,7 +59,7 @@ jobs:
           )
           reponse = json.load(urllib.request.urlopen(requete, timeout=600))["response"]
           with open("commentaire.md", "w", encoding="utf-8") as f:
-              f.write("### Relecture automatique (modèle local qwen2.5:0.5b via Ollama)\n\n")
+              f.write("### Relecture automatique (modèle local qwen2.5:3b via Ollama)\n\n")
               f.write(reponse.strip() + "\n\n")
               f.write("_Avis indicatif : la relecture humaine reste obligatoire._\n")
           EOF
