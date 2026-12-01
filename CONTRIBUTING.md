@@ -46,3 +46,9 @@ Les hooks refusent les messages mal formés, les fichiers `.env`, les clés priv
 
 - Tout secret dans le dépôt.
 
+## Que faire en cas d'incident
+
+- **Bug dans une version publiée :** créer une branche `hotfix/` à partir de `main`, corriger le problème, tester puis proposer une Pull Request vers `main`.
+- **Commit perdu :** utiliser `git reflog` pour retrouver l'ancienne position de `HEAD` et récupérer le commit.
+- **Mauvais commit déjà poussé :** utiliser `git revert` pour créer un nouveau commit qui annule les modifications incorrectes, sans réécrire l'historique partagé.
+- **Secret poussé sur GitHub :** révoquer ou changer immédiatement le secret compromis, puis le retirer de l'historique Git.
