@@ -1,0 +1,73 @@
+name: Relecture IA
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  relecture-ia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Installer Ollama
+        run: curl -fsSL https://ollama.com/install.sh | sh
+
+      - name: Démarrer Ollama et télécharger le modèle
+        run: |
+          if ! curl -s http://localhost:11434/api/tags > /dev/null; then
+            (ollama serve > /tmp/ollama.log 2>&1 &)
+            for i in $(seq 1 30); do
+              curl -s http://localhost:11434/api/tags > /dev/null && break
+              sleep 1
+            done
+          fi
+          ollama pull qwen2.5:0.5b
+
+      - name: Demander une relecture au modèle
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff "$BASE_SHA" "$HEAD_SHA" | head -c 6000 > diff.txt
+          python3 - <<'EOF'
+          import json
+          import urllib.request
+
+          diff = open("diff.txt", encoding="utf-8", errors="replace").read()
+          consigne = (
+              "Tu es relecteur de code Python. Voici le diff d'une pull request. "
+              "Donne en français 3 remarques courtes au maximum : bugs possibles, "
+              "tests manquants, lisibilité. Si tout va bien, dis-le.\n\n"
+          )
+          donnees = json.dumps({
+              "model": "qwen2.5:0.5b",
+              "prompt": consigne + diff,
+              "stream": False,
+          }).encode()
+          requete = urllib.request.Request(
+              "http://localhost:11434/api/generate",
+              data=donnees,
+              headers={"Content-Type": "application/json"},
+          )
+          reponse = json.load(urllib.request.urlopen(requete, timeout=600))["response"]
+          with open("commentaire.md", "w", encoding="utf-8") as f:
+              f.write("### Relecture automatique (modèle local qwen2.5:0.5b via Ollama)\n\n")
+              f.write(reponse.strip() + "\n\n")
+              f.write("_Avis indicatif : la relecture humaine reste obligatoire._\n")
+          EOF
+
+      - name: Publier le commentaire sur la PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --edit-last --body-file commentaire.md \
+            || gh pr comment "$PR" --body-file commentaire.md
