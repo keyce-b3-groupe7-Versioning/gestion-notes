@@ -1,16 +1,70 @@
 # gestion-notes
 
+**Site du projet :** https://keyce-b3-groupe7-versioning.github.io/gestion-notes/
+
+**Dernière version :** https://github.com/keyce-b3-groupe7-Versioning/gestion-notes/releases/latest
+
 Petit outil en Python qui calcule les moyennes, les mentions et le classement d'une promotion à partir d'un fichier CSV.
 
 C'est le dépôt de départ du TP final du cours « Versionning avec Git et GitHub » (Bachelor 3, KEYCE). Le code est volontairement simple : ce qui compte dans ce TP, c'est la façon dont votre équipe le fait évoluer avec Git et GitHub.
 
 ## Installation
 
+Prérequis : **Git**, **Python 3.10 ou plus** et, pour contribuer, **GitHub CLI** (`gh`).
+
+### Windows (Git Bash)
+
 ```bash
+git clone https://github.com/keyce-b3-groupe7-Versioning/gestion-notes.git
+cd gestion-notes
 python -m venv .venv
-# Windows (Git Bash) : source .venv/Scripts/activate
-# Linux / macOS      : source .venv/bin/activate
+source .venv/Scripts/activate
 pip install -e ".[dev]"
+```
+
+Installer Python depuis python.org en cochant « Add python.exe to PATH ». Si `python` ouvre le Microsoft Store, désactiver les alias dans Paramètres → Applications → Paramètres avancés des applications → Alias d'exécution d'application.
+
+### Linux
+
+```bash
+git clone https://github.com/keyce-b3-groupe7-Versioning/gestion-notes.git
+cd gestion-notes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Sur Debian ou Ubuntu, installer d'abord `python3-venv` : `sudo apt install python3-venv`.
+
+### macOS
+
+```bash
+git clone https://github.com/keyce-b3-groupe7-Versioning/gestion-notes.git
+cd gestion-notes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Python 3 s'installe avec Homebrew : `brew install python`.
+
+### Vérifier l'installation
+
+```bash
+pytest
+ruff check .
+```
+
+### Exemple de sortie
+
+```text
+$ python -m gestion_notes donnees/exemple.csv
+  1  Carine        17.00  Très bien
+  2  Emmanuel      15.00  Bien
+  3  Bella         13.00  Assez bien
+  4  Abena         13.00  Assez bien
+  5  Fanta         11.00  Passable
+  6  Daouda         9.33  Ajourné
 ```
 
 ## Utilisation
