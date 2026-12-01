@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   relecture-ia:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
