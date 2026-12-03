@@ -17,3 +17,15 @@ def test_export_json(tmp_path):
     donnees = json.loads(chemin.read_text(encoding="utf-8"))
     assert donnees[0] == {"rang": 1, "nom": "Carine", "moyenne": 17.0, "mention": "Très bien"}
     assert len(donnees) == 2
+
+
+def test_export_json_cree_le_dossier(tmp_path):
+    chemin = tmp_path / "sortie" / "classement.json"
+    exporter_json([(1, "Carine", 17.0)], chemin)
+    assert chemin.exists()
+
+
+def test_export_csv_cree_le_dossier(tmp_path):
+    chemin = tmp_path / "sortie" / "classement.csv"
+    exporter_csv([(1, "Carine", 17.0)], chemin)
+    assert chemin.exists()
