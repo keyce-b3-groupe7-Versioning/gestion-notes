@@ -99,11 +99,14 @@ ruff check .
 
 ## Format du fichier CSV
 
-Le fichier CSV contient les notes des étudiants. Il doit respecter les règles suivantes :
+- Une ligne par étudiant : le nom, puis ses notes sur 20.
+- Séparateur : le point-virgule (;).
+- Pas de ligne d'en-tête : les lignes qui commencent par # sont des commentaires et sont ignorées.
+- Une note peut avoir une virgule décimale (12,5). Une case vide est ignorée.
+- Un étudiant sans aucune note est ignoré, avec un avertissement.
 
-- Une ligne correspond à un étudiant.
-- La première ligne contient les noms des colonnes.
-- Les données doivent être séparées par des virgules.
-- Les notes doivent être numériques.
-- Les colonnes doivent respecter le format de `donnees/exemple.csv`.
+Exemple (donnees/exemple.csv) :
 
+    # nom;notes sur 20
+    Abena;12;14;13
+    Bella;14;12;13
