@@ -1,9 +1,8 @@
-from pathlib import Path
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
-
 
 HOOK = Path(__file__).resolve().parents[1] / ".githooks" / "commit-msg"
 BASH = shutil.which("bash")
