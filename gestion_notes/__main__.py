@@ -40,6 +40,9 @@ def main(argv=None):
     }
 
     lignes = classer(etudiants_avec_notes)
+    if not lignes:
+        print("Erreur : aucun étudiant n'a de note.", file=sys.stderr)
+        sys.exit(1)
 
     if args.tri == "nom":
         lignes = sorted(lignes, key=lambda ligne: ligne[1])
