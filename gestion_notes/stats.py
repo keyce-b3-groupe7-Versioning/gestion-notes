@@ -25,3 +25,25 @@ def taux_reussite(moyennes):
         return 0.0
     admis = [m for m in moyennes if m >= 10]
     return round(100 * len(admis) / len(moyennes), 1)
+
+
+def resume_promotion(etudiants):
+    """Calcule un résumé statistique de la promotion."""
+    moyennes = [
+        sum(notes) / len(notes)
+        for notes in etudiants.values()
+        if notes
+    ]
+
+    if not moyennes:
+        return {
+            "nombre_etudiants": len(etudiants),
+            "moyenne_generale": 0.0,
+            "meilleure_moyenne": 0.0,
+        }
+
+    return {
+        "nombre_etudiants": len(etudiants),
+        "moyenne_generale": sum(moyennes) / len(moyennes),
+        "meilleure_moyenne": max(moyennes),
+    }
