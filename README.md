@@ -59,20 +59,37 @@ ruff check .
 
 ```text
 $ python -m gestion_notes donnees/exemple.csv
-  1  Carine        17.00  Très bien
-  2  Emmanuel      15.00  Bien
-  3  Bella         13.00  Assez bien
-  4  Abena         13.00  Assez bien
-  5  Fanta         11.00  Passable
-  6  Daouda         9.33  Ajourné
+  1  Carine        17.00  Très bien   Admis
+  2  Emmanuel      15.00  Bien        Admis
+  3  Abena         13.00  Assez bien  Admis
+  4  Bella         13.00  Assez bien  Admis
+  5  Fanta         11.00  Passable    Admis
+  6  Daouda         9.33  Ajourné     Ajourné
+
+Moyenne de la promotion : 13.05
+Médiane : 13.00
+Écart : 7.67
+Taux de réussite : 83.3 %
 ```
+
+Les étudiants à égalité sont classés par ordre alphabétique.
 
 ## Utilisation
 
 ```bash
 python -m gestion_notes donnees/exemple.csv
-python -m gestion_notes donnees/exemple.csv --export classement.csv
+python -m gestion_notes donnees/exemple.csv --tri nom
+python -m gestion_notes donnees/exemple.csv --export sortie/classement.csv
+python -m gestion_notes donnees/exemple.csv --json sortie/classement.json
 ```
+
+| Option | Effet |
+|---|---|
+| --tri nom ou --tri moyenne | ordre d'affichage du classement (par défaut : moyenne) |
+| --export FICHIER | exporte le classement en CSV |
+| --json FICHIER | exporte le classement en JSON |
+
+Le dossier de sortie est créé s'il n'existe pas. Si le fichier de notes est introuvable, ou si aucun étudiant n'a de note, le programme affiche un message clair et s'arrête avec le code 1.
 
 ## Tests
 
@@ -96,6 +113,8 @@ ruff check .
 1. Complétez `EQUIPE.md`.
 2. Créez les labels, milestones et issues : `python outils/initialiser_github.py --repo <organisation>/<depot>`.
 3. Lisez l'énoncé du TP : les règles de branches, de commits et de revue y sont décrites.
+4. Activez les hooks partagés une fois après le clonage : `git config core.hooksPath .githooks`
+5. Règles de contribution : voir `CONTRIBUTING.md`. Documentation et journal des incidents : voir le wiki. Suivi des tâches : tableau Projects de l'organisation.
 
 ## Format du fichier CSV
 
