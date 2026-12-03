@@ -96,3 +96,14 @@ ruff check .
 1. Complétez `EQUIPE.md`.
 2. Créez les labels, milestones et issues : `python outils/initialiser_github.py --repo <organisation>/<depot>`.
 3. Lisez l'énoncé du TP : les règles de branches, de commits et de revue y sont décrites.
+
+## Format du fichier CSV
+
+Le fichier CSV contient les notes des étudiants. Il doit respecter les règles suivantes :
+
+- Une ligne correspond à un étudiant.
+- La première ligne contient les noms des colonnes.
+- Les données doivent être séparées par des virgules.
+- Les notes doivent être numériques.
+- Les colonnes doivent respecter le format de `donnees/exemple.csv`.
+
