@@ -1,12 +1,14 @@
 """Export du classement."""
 import csv
 import json
+from pathlib import Path
 
 from .notes import mention
 
 
 def exporter_csv(lignes, chemin):
     """Écrit le classement [(rang, nom, moyenne)] dans un fichier CSV."""
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     with open(chemin, "w", encoding="utf-8", newline="") as f:
         sortie = csv.writer(f, delimiter=";")
         sortie.writerow(["rang", "nom", "moyenne", "mention"])
@@ -16,6 +18,7 @@ def exporter_csv(lignes, chemin):
 
 def exporter_json(lignes, chemin):
     """Écrit le classement [(rang, nom, moyenne)] dans un fichier JSON."""
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     donnees = [
         {"rang": rang, "nom": nom, "moyenne": moy, "mention": mention(moy)}
         for rang, nom, moy in lignes
