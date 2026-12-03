@@ -10,4 +10,4 @@ def test_option_version():
     )
 
     assert resultat.returncode == 0
-    assert resultat.stdout.strip()
+    assert "1.0.1" in resultat.stdout
