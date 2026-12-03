@@ -8,6 +8,10 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: relecture-ia-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   relecture-ia:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
@@ -73,3 +77,5 @@ jobs:
         run: |
           gh pr comment "$PR" --edit-last --body-file commentaire.md \
             || gh pr comment "$PR" --body-file commentaire.md
+
+# Annule les relectures obsolètes
