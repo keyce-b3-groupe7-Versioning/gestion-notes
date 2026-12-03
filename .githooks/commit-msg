@@ -4,6 +4,9 @@ premiere_ligne=$(head -n 1 "$1")
 case "$premiere_ligne" in
   Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
 esac
+case "$premiere_ligne" in
+  *[Ww][Ii][Pp]*) echo "Message refusé : commit wip, nettoyez avec git rebase -i"; exit 1 ;;
+esac
 motif='^(feat|fix|docs|test|refactor|style|chore|ci)(\([a-z0-9_-]+\))?!?: .+'
 if ! printf '%s\n' "$premiere_ligne" | grep -Eq "$motif"; then
   echo "Message refusé : « $premiere_ligne »"
