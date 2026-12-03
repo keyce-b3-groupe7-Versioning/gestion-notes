@@ -37,3 +37,12 @@ def test_fichier_introuvable(tmp_path, capsys):
         main([str(chemin)])
     assert exc.value.code == 1
     assert "introuvable" in capsys.readouterr().err
+
+
+def test_aucun_etudiant_avec_notes(tmp_path, capsys):
+    fichier = tmp_path / "notes.csv"
+    fichier.write_text("Ali;\nBob;\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as exc:
+        main([str(fichier)])
+    assert exc.value.code == 1
+    assert "aucun étudiant" in capsys.readouterr().err.lower()
