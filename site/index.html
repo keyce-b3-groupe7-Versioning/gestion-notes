@@ -1,34 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gestion-notes {{VERSION}}</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion Notes | KEYCE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#f8fafc}
+header{padding:25px 9%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
+main{max-width:1050px;margin:90px auto;padding:25px}
+.hero{text-align:center}
+h1{font-size:clamp(38px,6vw,65px);margin-bottom:20px}
+h1 span{color:#38bdf8}
+p{color:#cbd5e1;line-height:1.8}
+.btn{display:inline-block;margin:15px 8px;padding:14px 22px;background:#0284c7;color:white;text-decoration:none;border-radius:9px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:65px}
+.card{background:#1e293b;padding:25px;border-radius:15px;border:1px solid #334155}
+.card h2{color:#38bdf8}
+footer{text-align:center;padding:35px;color:#94a3b8}
+</style>
 </head>
 <body>
-  <header>
-    <p class="sur-titre">Projet d'équipe · TP final Git et GitHub</p>
-    <h1>gestion-notes</h1>
-    <p class="accroche">Moyennes, mentions et classement d'une promotion, à partir d'un simple fichier CSV.</p>
-    <p class="version">Dernière version : <strong>{{VERSION}}</strong> · <a href="{{URL_RELEASE}}">télécharger</a></p>
-  </header>
-  <main>
-    <section>
-      <h2>Utilisation</h2>
-      <p>Téléchargez le paquet <code>.tar.gz</code> joint à la dernière release, puis :</p>
-      <pre><code>pip install gestion_notes-*.tar.gz
-python -m gestion_notes donnees/exemple.csv</code></pre>
-    </section>
-    <section>
-      <h2>Changements depuis la version précédente</h2>
-      {{CHANGEMENTS}}
-    </section>
-    <section>
-      <h2>L'équipe</h2>
-      {{EQUIPE}}
-    </section>
-  </main>
-  <footer>Page générée par GitHub Actions le {{DATE}} à partir du commit <code>{{COMMIT}}</code>.</footer>
+<header>
+<div class="logo">GESTION NOTES</div>
+<div>KEYCE · Bachelor 3</div>
+</header>
+<main>
+<section class="hero">
+<h1>Gérez vos notes.<br><span>Valorisez vos résultats.</span></h1>
+<p>Une solution Python simple pour calculer les moyennes, attribuer les mentions et classer les étudiants d'une promotion.</p>
+<a class="btn" href="https://github.com/keyce-b3-groupe7-Versioning/gestion-notes">Découvrir le projet</a>
+<a class="btn" href="https://github.com/keyce-b3-groupe7-Versioning/gestion-notes/releases/latest">Dernière version</a>
+</section>
+<section class="cards">
+<div class="card"><h2>01 · Moyennes</h2><p>Calcul automatique des moyennes des étudiants.</p></div>
+<div class="card"><h2>02 · Mentions</h2><p>Attribution des mentions selon les résultats.</p></div>
+<div class="card"><h2>03 · Classement</h2><p>Organisation des étudiants selon leurs performances.</p></div>
+</section>
+</main>
+<footer>Gestion Notes · Projet Versioning KEYCE · 2026</footer>
 </body>
 </html>
