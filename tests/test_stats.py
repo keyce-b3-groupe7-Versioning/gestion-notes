@@ -12,3 +12,9 @@ def test_mediane():
 
 def test_taux_reussite():
     assert taux_reussite([8, 12, 15, 9]) == 50.0
+
+
+def test_statistiques_liste_vide():
+    assert taux_reussite([]) == 0.0
+    assert mediane([]) == 0.0
+    assert ecart([]) == 0.0
